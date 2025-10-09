@@ -1,0 +1,111 @@
+package tugas; 
+// Menentukan bahwa file ini berada di dalam package bernama "tugas".
+// File harus disimpan dalam folder bernama "tugas".
+
+// =========================
+// CLASS PRODUK
+// =========================
+class Produk {
+
+    // 🔹 Atribut (variabel dalam class)
+    private String namaProduk;  // Menyimpan nama produk
+    private int stok;           // Menyimpan jumlah stok produk
+
+    // 🔹 Constructor tanpa parameter (no-argument constructor)
+    public Produk() {
+       this.namaProduk = "tidak diketahui"; // Nilai default jika tidak diberi nama
+       this.stok = 0;                       // Nilai default stok = 0
+    }
+
+    // 🔹 Constructor dengan parameter (parameterized constructor)
+    public Produk(String namaProduk, int stok){
+        this.namaProduk = namaProduk; // this.namaProduk mengacu ke variabel dalam class
+        this.stok = stok;              // Mengisi stok sesuai parameter
+    }
+
+    // =========================
+    // METHOD SETTER
+    // =========================
+    public void setNamaProduk(String namaProduk) {
+        this.namaProduk = namaProduk;  // Mengubah nilai namaProduk
+    }
+
+    public void setStok(int stok) {
+        this.stok = stok;              // Mengubah nilai stok
+    }
+
+    // =========================
+    // METHOD GETTER
+    // =========================
+    public String getNamaProduk() {
+        return namaProduk;  // Mengambil nilai namaProduk
+    }
+
+    public int getStok() {
+        return stok;        // Mengambil nilai stok
+    }
+
+    // =========================
+    // METHOD TANPA PARAMETER
+    // =========================
+    public void tampilkanBarang() {
+        // Menampilkan nama dan stok produk
+        System.out.println("Nama Barang: " + namaProduk);
+        System.out.println("Stok yang tersedia: " + stok);
+    }
+
+    // =========================
+    // METHOD OVERLOADING 1
+    // =========================
+    public void tampilkanBarang(double harga) {
+        // Nama method sama, tapi ada parameter harga (tipe double)
+        System.out.println("Nama Barang: " + namaProduk);
+        System.out.println("Stok yang tersedia: " + stok);
+        System.out.println("Harga: " + harga);
+    }
+
+    // =========================
+    // METHOD OVERLOADING 2
+    // =========================
+    public void tampilkanBarang(String kategori, double harga) {
+        // Nama method sama, tapi parameter berbeda (String dan double)
+        System.out.println("Nama Barang: " + namaProduk);
+        System.out.println("Kategori: " + kategori);
+        System.out.println("Stok yang tersedia: " + stok);
+        System.out.println("Harga: " + harga);
+    }
+}
+
+// =========================
+// CLASS UTAMA
+// =========================
+public class Tugas {
+
+    public static void main(String[] args) {
+        // Program utama dimulai di sini
+
+        // Membuat 3 objek dari class Produk
+        Produk produk1  = new Produk();  // Menggunakan constructor tanpa parameter
+        Produk produk2 = new Produk();   // Objek kedua
+        Produk produk3 = new Produk();   // Objek ketiga
+
+        // Menampilkan data produk1 (default)
+        produk1.tampilkanBarang();
+
+        // Mengatur data untuk produk2
+        produk2.setNamaProduk("komputer"); // Mengubah nama produk
+        produk2.setStok(10);               // Mengubah stok produk
+        System.out.println();              // Baris kosong agar output lebih rapi
+
+        // Menampilkan produk2 dengan harga (memanggil method overloading 1)
+        produk2.tampilkanBarang(850000.0);
+
+        // Mengatur data untuk produk3
+        produk3.setNamaProduk("mouse");    // Mengubah nama produk
+        produk3.setStok(20);               // Mengubah stok
+        System.out.println();              // Baris kosong agar output terpisah
+
+        // Menampilkan produk3 dengan kategori dan harga (memanggil overloading 2)
+        produk3.tampilkanBarang("elektronik", 250000.0);
+    }
+}
